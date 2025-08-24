@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Dynamic User Validation</title>
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: #f3f4f6;
+        margin: 0;
+      }
+
+      .card {
+        background: #fff;
+        padding: 2rem;
+        border-radius: 10px; /* smooth, even corners */
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        width: 350px;
+      }
+
+      .card h2 {
+        text-align: center;
+        margin-bottom: 1rem;
+        color: #333;
+        font-weight: 400;
+      }
+
+      .form-group {
+        margin-bottom: 1rem;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 5px;
+        color: #444;
+        font-weight: 400;
+      }
+
+      input {
+        width: 100%;
+        padding: 10px;
+        border: 2px solid #ccc;
+        border-radius: 6px; /* slightly rounded for inputs */
+        outline: none;
+        transition: border-color 0.3s, box-shadow 0.3s;
+        font-family: "Poppins", sans-serif;
+        font-weight: 400;
+      }
+
+      input:focus {
+        border-color: #4f46e5;
+        box-shadow: 0 0 5px rgba(79, 70, 229, 0.4);
+      }
+
+      input.valid {
+        border-color: green;
+      }
+
+      input.invalid {
+        border-color: red;
+      }
+
+      .error {
+        color: red;
+        font-size: 0.9rem;
+        margin-top: 5px;
+        font-weight: 400;
+      }
+
+      .success {
+        color: green;
+        font-size: 0.9rem;
+        margin-top: 5px;
+        font-weight: 400;
+      }
+
+      button {
+        width: 100%;
+        padding: 12px;
+        background: #4f46e5;
+        color: white;
+        border: none;
+        border-radius: 999px; /* pill-shaped button */
+        cursor: pointer;
+        transition: background 0.3s;
+        font-family: "Poppins", sans-serif;
+        font-weight: 400;
+      }
+
+      button:hover {
+        background: #4338ca;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h2>User Form</h2>
+      <form id="userForm">
+        <div class="form-group">
+          <label for="firstname">First Name:</label>
+          <input type="text" id="firstname" name="firstname" required />
+          <div id="fnameError" class="error"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="lastname">Last Name:</label>
+          <input type="text" id="lastname" name="lastname" required />
+          <div id="lnameError" class="error"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="username">Username:</label>
+          <input type="text" id="username" name="username" required />
+          <div id="userError" class="error"></div>
+          <div id="userSuccess" class="success"></div>
+        </div>
+
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+
+    <script>
+      const firstname = document.getElementById("firstname");
+      const lastname = document.getElementById("lastname");
+      const username = document.getElementById("username");
+
+      const fnameError = document.getElementById("fnameError");
+      const lnameError = document.getElementById("lnameError");
+      const userError = document.getElementById("userError");
+      const userSuccess = document.getElementById("userSuccess");
+
+      function setValidation(input, isValid) {
+        input.classList.remove("valid", "invalid");
+        if (isValid) {
+          input.classList.add("valid");
+        } else {
+          input.classList.add("invalid");
+        }
+      }
+
+      firstname.addEventListener("input", () => {
+        if (/\d/.test(firstname.value)) {
+          fnameError.textContent = "❌ First name must not contain digits.";
+          setValidation(firstname, false);
+        } else {
+          fnameError.textContent = "";
+          if (firstname.value.trim() !== "") setValidation(firstname, true);
+          else firstname.classList.remove("valid", "invalid");
+        }
+      });
+
+      lastname.addEventListener("input", () => {
+        if (/\d/.test(lastname.value)) {
+          lnameError.textContent = "❌ Last name must not contain digits.";
+          setValidation(lastname, false);
+        } else {
+          lnameError.textContent = "";
+          if (lastname.value.trim() !== "") setValidation(lastname, true);
+          else lastname.classList.remove("valid", "invalid");
+        }
+      });
+
+      username.addEventListener("input", () => {
+        userError.textContent = "";
+        userSuccess.textContent = "";
+        username.classList.remove("valid", "invalid");
+
+        if (username.value.length > 12) {
+          userError.textContent = "❌ Username must not exceed 12 characters.";
+          setValidation(username, false);
+        } else if (/\d/.test(username.value)) {
+          userError.textContent = "❌ Username must not contain digits.";
+          setValidation(username, false);
+        } else if (username.value.trim() !== "") {
+          userSuccess.textContent = "✅ Username is valid!";
+          setValidation(username, true);
+        }
+      });
+
+      document
+        .getElementById("userForm")
+        .addEventListener("submit", (event) => {
+          event.preventDefault();
+          if (
+            !fnameError.textContent &&
+            !lnameError.textContent &&
+            !userError.textContent
+          ) {
+            alert("Form submitted successfully!");
+          } else {
+            alert("Please fix the errors before submitting.");
+          }
+        });
+    </script>
+  </body>
+</html>
